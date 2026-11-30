@@ -76,7 +76,6 @@ jobs:
           # job, and persist-credentials on the checkout.
           restrict_untrusted_prs: "false"
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
-          show_full_output: true
           # --strict-mcp-config: load only the MCP servers the action provides, never the ones in .mcp.json.
           # --json-schema: the verdict that the next step reads.
           claude_args: >-
