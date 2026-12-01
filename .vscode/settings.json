@@ -18,7 +18,7 @@
     },
 
     // Languages
-    // TypeScript 7 language service: the TypeScriptTeam.native-preview extension (.vscode/extensions.json).
+    // TypeScript 7 language service: the TypeScriptTeam.native-preview extension.
     "typescript.preferences.useAliasesForRenames": false,
 
     "javascript.preferences.useAliasesForRenames": false,

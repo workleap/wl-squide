@@ -2,7 +2,7 @@
 
 ## Status
 
-accepted
+deprecated — the smoke test workflow (`smoke-test.yml` + `smoke-test.md`) was removed. `agent-browser` is still used for browser validation, locally and by the Update Dependencies workflow (see [testing.md](../quality/testing.md)).
 
 ## Context
 

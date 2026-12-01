@@ -17,7 +17,7 @@ Supersedes [ODR-0003](./0003-tsgo-for-type-checking.md).
 
 ## Decision
 
-Option 2. Every `typecheck` script runs `tsc`, and `@typescript/native-preview` is removed from every `package.json` file, including the `templates/` projects. The editor uses the TypeScript 7 language service through the `TypeScriptTeam.native-preview` VS Code extension (recommended in `.vscode/extensions.json`) instead of a `typescript.tsdk` setting, since TypeScript 7 no longer ships `tsserver.js`.
+Option 2. Every `typecheck` script runs `tsc`, and `@typescript/native-preview` is removed from every `package.json` file, including the `templates/` projects. The editor uses the TypeScript 7 language service through the `TypeScriptTeam.native-preview` VS Code extension instead of a `typescript.tsdk` setting, since TypeScript 7 no longer ships `tsserver.js`.
 
 ## Consequences
 
