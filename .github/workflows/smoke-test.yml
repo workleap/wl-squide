@@ -61,6 +61,17 @@ jobs:
           agent-browser open about:blank
           agent-browser close
 
+      # The agent's Bash commands run in a sandbox that needs bubblewrap and socat. The action installs them
+      # only when allowed_non_write_users is set: without this step every Bash command fails and the server
+      # never starts. Same commands as the action's own install step.
+      - name: Install sandbox dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends bubblewrap socat
+          if [ -f /proc/sys/kernel/apparmor_restrict_unprivileged_userns ]; then
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          fi
+
       - name: Run smoke test
         id: smoke-test
         uses: anthropics/claude-code-action@acfe7992852970efb4fee683d63d628e3e52df67 # v1.0.286

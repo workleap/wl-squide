@@ -94,9 +94,10 @@ Every workflow that sets up Node pins `node-version: "26"` (not `">=26.0.0"`) so
 
 ## Smoke test
 
-`smoke-test.yml` has an agent start the endpoints sample and open its pages in a browser. Two settings keep its check honest:
+`smoke-test.yml` has an agent start the endpoints sample and open its pages in a browser. Three settings keep its check honest:
 
 - `restrict_untrusted_prs: "false"`. By default the action denies the commands that run a pull request's code when its author is a bot, `pnpm serve-endpoints` included. On the weekly dependency update PR, opened by `claude[bot]`, the server never started and the check passed without testing anything. With the restriction off, the pull request's code runs in commands the agent starts, next to the Anthropic key. `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB: "1"` on the job strips that key and the GitHub Actions tokens from the environment of those commands. It is best-effort and only covers environment variables, so the checkout also sets `persist-credentials: false`: the job token would otherwise be readable on disk. Never remove either while the restriction is off.
+- `Install sandbox dependencies` installs `bubblewrap` and `socat`. The agent's Bash commands run in a sandbox that needs them, and the action only installs them itself when `allowed_non_write_users` is set. Without them every Bash command fails, the server never starts, and the check fails. Never remove that step.
 - The agent returns a `passed` field (`--json-schema`), and the last step fails the job unless it is `true`. Never remove that step: without it the check is green whatever the agent found.
 
 A skipped action (see the next section) returns nothing, so the last step is skipped too and the check stays green.
@@ -113,9 +114,11 @@ the repository's default branch.
 
 It then exits early and **the step still reports success** — a green check that never ran the agent. The give-away is duration: a real smoke test takes minutes, a skipped one about 4 seconds.
 
+The check is part of the Claude App token exchange. `code-review.yml` and `smoke-test.yml` pass the job's own token (`github_token`), so they skip the exchange and the check: they run the branch's copy of the workflow, and a change to them is tested on its own PR.
+
 Consequences:
 
-- Never validate a change to these workflows on its own PR. The check that reports on it is a no-op. Tune behaviour through `.github/prompts/*.md` instead — prompt files are read from the branch and are not subject to this validation.
+- Never validate a change to the other agent workflows (sync-agent-skill, update-agent-docs, update-dependencies) on its own PR. The check that reports on it is a no-op. Tune behaviour through `.github/prompts/*.md` instead — prompt files are read from the branch and are not subject to this validation.
 - A change to `claude_args` (`--max-turns`, `--allowedTools`) only takes effect after it lands on `main`, and is first exercised by the *next* PR.
 
 ## Concurrency
