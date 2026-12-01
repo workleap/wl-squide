@@ -33,13 +33,13 @@ When in doubt, skip the ADR and put the rationale in the changeset. The same app
 - [development.md](./agent-docs/references/development.md) — pnpm workspace rules, minimum release age, env vars, JIT packages, dependency versioning, Retype docs, pre-commit hook, full command reference, adding packages
 - [agent-skills.md](./agent-docs/references/agent-skills.md) — Skill directories, editing skills (version bump, changeset)
 - [build-tooling.md](./agent-docs/references/build-tooling.md) — Rslib, Rsbuild, Turborepo task graph, shared configs
-- [ci-cd.md](./agent-docs/references/ci-cd.md) — GitHub Actions workflows, concurrency, caching, smoke tests
+- [ci-cd.md](./agent-docs/references/ci-cd.md) — GitHub Actions workflows, concurrency, caching
 - [release-process.md](./agent-docs/references/release-process.md) — Changesets workflow, changelogs, npm publishing, PR preview packages
 - [writing-agent-instructions.md](./agent-docs/references/writing-agent-instructions.md) — Principles for writing instructions agents follow, CLAUDE.md design rules
 
 ### Quality
 
-- [testing.md](./agent-docs/quality/testing.md) — Vitest, smoke tests, browser validation, test infrastructure
+- [testing.md](./agent-docs/quality/testing.md) — Vitest, browser validation, test infrastructure
 
 ### Other
 
