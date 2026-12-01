@@ -45,21 +45,21 @@
         "@changesets/cli": "3.0.3",
         "@types/node": "26.6.6",
         "@workleap/typescript-configs": "5.2.1",
-        "agent-browser": "0.43.0",
+        "agent-browser": "0.44.0",
         "chrome-devtools-mcp": "1.13.0",
         "cross-env": "10.1.0",
-        "oxfmt": "0.79.0",
+        "oxfmt": "0.80.0",
         "oxlint": "1.94.0",
         "oxlint-tsgolint": "7.0.2007",
         "pkg-pr-new": "0.0.94",
         "retypeapp": "4.6.0",
-        "syncpack": "15.3.3",
-        "turbo": "2.11.11",
+        "syncpack": "15.3.4",
+        "turbo": "2.11.13",
         "typescript": "7.0.2"
     },
     "engines": {
         "node": ">=26.0.0",
         "pnpm": ">=12.18.0"
     },
-    "packageManager": "pnpm@12.21.0+sha512.66fd8278ee28935ce951792d34367ff3af5c432a2756445823029533835b8da529bbe0be5130afd56ed0713fb8789e47bad82d93bd5ae2fe54b15562d6276ef0"
+    "packageManager": "pnpm@12.23.0+sha512.02da94ffaf133f46074322afe552f90d40b5f71ae259aefbccdacc5085b1d617e98d65e0131f5748b9b67445978ee5055d7d59a473f1eef0d504854fefcd5975"
 }
