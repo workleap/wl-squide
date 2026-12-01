@@ -91,6 +91,11 @@ The main CI workflow (`ci.yml`) runs on `ubuntu-latest` with:
 
 Every workflow that sets up Node pins `node-version: "26"` (not `">=26.0.0"`) so a new Node major is adopted deliberately rather than whenever `setup-node` picks the latest. Node 26 was blocked until happy-dom 21: Node 26 exposes a native global `localStorage` that returns `undefined` unless `--localstorage-file` is provided, and happy-dom 20.x did not override that getter, so vitest tests touching `localStorage` (e.g. `localStorage.clear()` in `beforeEach`) crashed with `Cannot read properties of undefined (reading 'clear')` (see PR #602 / commit 51037089b). Re-run the `localStorage` tests before the next Node major bump.
 
+## Agent workflow tokens and logs
+
+- `code-review.yml` passes `github_token: ${{ github.token }}` to `claude-code-action` and has no `id-token: write`. The review agent runs with the job's own permissions (`contents: read`, plus `pull-requests: write` and `issues: write` for comments) instead of the Claude App token, which can push code. Never remove `github_token` or add `id-token: write` back.
+- No agent workflow sets `show_full_output: true`. The run logs of this public repository are public. Never re-enable it.
+
 ## Editing `claude-code-action` workflows (code-review, sync-agent-skill, update-agent-docs, update-dependencies)
 
 `anthropics/claude-code-action` only runs when the calling workflow file is **byte-identical to the copy on `main`**. Change `code-review.yml` on a branch and the action logs:
@@ -112,6 +117,8 @@ Consequences:
 
 - CI uses `ci-${{ github.ref }}` group with cancel-in-progress
 - Dependency updates use `update-dependencies` group
+- `code-review.yml`, `pr-pkg.yml`, `sync-agent-skill.yml` and `update-agent-docs.yml` use `<workflow-name>-${{ github.ref }}` groups
+- Every group sets cancel-in-progress
 
 ## Relevant Files
 
