@@ -1,5 +1,15 @@
 # @squide/firefly-storybook
 
+## 4.0.6
+
+### Patch Changes
+
+- [#820](https://github.com/workleap/wl-squide/pull/820) [`410c08e`](https://github.com/workleap/wl-squide/commit/410c08e09f22a0b4cb222d94c6d20b6068456b73) Thanks [@claude](https://github.com/apps/claude)! - Updated dependencies to their latest versions.
+- Updated dependencies [[`410c08e`](https://github.com/workleap/wl-squide/commit/410c08e09f22a0b4cb222d94c6d20b6068456b73)]:
+  - @squide/firefly@20.1.8
+  - @squide/launch-darkly@1.1.6
+  - @squide/msw@5.0.5
+
 ## 4.0.5
 
 ### Patch Changes
