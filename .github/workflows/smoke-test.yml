@@ -98,7 +98,7 @@ jobs:
             --json-schema '{"type":"object","properties":{"passed":{"type":"boolean"},"summary":{"type":"string"}},"required":["passed","summary"]}'
 
       # Without this step the check is green whatever the agent found. The output is empty when the
-      # action skipped itself because this file differs from main. See agent-docs/references/ci-cd.md.
+      # action exits before the agent runs. See agent-docs/references/ci-cd.md.
       - name: Fail when the smoke test did not pass
         if: steps.smoke-test.outputs.structured_output != ''
         env:
