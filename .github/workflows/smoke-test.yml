@@ -13,7 +13,6 @@ on:
 permissions:
   contents: read
   pull-requests: write
-  id-token: write
 
 concurrency:
   group: smoke-test-${{ github.ref }}
@@ -76,6 +75,9 @@ jobs:
           # job, and persist-credentials on the checkout.
           restrict_untrusted_prs: "false"
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          # The job's own token: the agent keeps this workflow's read-only contents permission instead of
+          # the Claude App token, which can push code.
+          github_token: ${{ github.token }}
           # --strict-mcp-config: load only the MCP servers the action provides, never the ones in .mcp.json.
           # --json-schema: the verdict that the next step reads.
           claude_args: >-
