@@ -221,7 +221,6 @@ The following workflows are available with GitHub:
 | Code review | `.github/workflows/code-review.yml` | PRs | Automated code review |
 | Sync agent skill | `.github/workflows/sync-agent-skill.yml` | Push to main (docs/) | Sync Squide skill with docs |
 | Retype | `.github/workflows/retype-action.yml` | Push to main, manual | Build and deploy documentation site |
-| Smoke test | `.github/workflows/smoke-test.yml` | PRs to main (packages, endpoints, workflow changes) | Automated smoke test of endpoints app |
 | Update agent docs | `.github/workflows/update-agent-docs.yml` | Push to main | Sync agent-docs/ with docs and code |
 
 ## Available hooks
