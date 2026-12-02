@@ -40,17 +40,29 @@ export class ModuleManager {
     async registerModules<TRuntime extends Runtime = Runtime, TContext = unknown, TData = unknown>(definitions: ModuleDefinition<TRuntime, TContext, TData>[], options?: RegisterModulesOptions<TContext>) {
         const errors: ModuleRegistrationError[] = [];
 
-        // {
-        //     local: [
+        // Map {
+        //     "local" => [
         //         { registryId: "local", definition: () => ... },
         //         { registryId: "local", definition: () => ... }
         //     ],
-        //     remote: [
+        //     "remote" => [
         //         { registryId: "remote", definition: {...} },
         //         { registryId: "remote", definition: {...} }
         //     ]
         // }
-        const definitionsByRegistryId = Object.groupBy(definitions, x => x.registryId);
+        // Do not replace with "Object.groupBy" (Chrome 117, Firefox 119, Safari 17.4). Consumers don't polyfill
+        // "node_modules" by default and this code runs during bootstrap, a missing built-in here is a blank page.
+        const definitionsByRegistryId = new Map<string, ModuleDefinition<TRuntime, TContext, TData>[]>();
+
+        for (const x of definitions) {
+            const registryDefinitions = definitionsByRegistryId.get(x.registryId);
+
+            if (registryDefinitions) {
+                registryDefinitions.push(x);
+            } else {
+                definitionsByRegistryId.set(x.registryId, [x]);
+            }
+        }
 
         // A registry without modules settles synchronously, before the next registry leaves "none". Without this flag,
         // "getAreModulesRegistered" would report true in between, and a listener subscribed before the bootstrapping,
@@ -61,7 +73,7 @@ export class ModuleManager {
         // Using Promise.all rather than Promise.allSettled to throw any errors that occurs.
         await Promise.all(
             this.moduleRegistries.map(async x => {
-                const registryDefinitions = definitionsByRegistryId[x.id];
+                const registryDefinitions = definitionsByRegistryId.get(x.id);
                 const modules = registryDefinitions ? registryDefinitions.map(y => y.definition) : [];
 
                 const registrationErrors = await x.registerModules(this.runtime, modules, options);

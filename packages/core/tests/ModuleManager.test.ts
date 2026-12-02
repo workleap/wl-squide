@@ -123,6 +123,44 @@ describe.concurrent("registerModules", () => {
         expect(spy3).toHaveBeenCalledExactlyOnceWith(runtime, [fct4], undefined);
     });
 
+    test.concurrent("when a registry has no module definitions, the registry still registers an empty array of modules", async ({ expect }) => {
+        const moduleRegistry1 = new DummyModuleRegistry("registry-1");
+        const moduleRegistry2 = new DummyModuleRegistry("registry-2");
+
+        const spy1 = vi.spyOn(moduleRegistry1, "registerModules");
+        const spy2 = vi.spyOn(moduleRegistry2, "registerModules");
+
+        const runtime = new DummyRuntime();
+
+        const manager = new ModuleManager(runtime, [moduleRegistry1, moduleRegistry2]);
+
+        const fct1 = () => {};
+
+        await manager.registerModules([{ registryId: "registry-1", definition: fct1 }]);
+
+        expect(spy1).toHaveBeenCalledExactlyOnceWith(runtime, [fct1], undefined);
+        expect(spy2).toHaveBeenCalledExactlyOnceWith(runtime, [], undefined);
+    });
+
+    test.concurrent("when a registry id matches an Object.prototype key, the modules are grouped under that registry", async ({ expect }) => {
+        const moduleRegistry1 = new DummyModuleRegistry("constructor");
+        const moduleRegistry2 = new DummyModuleRegistry("toString");
+
+        const spy1 = vi.spyOn(moduleRegistry1, "registerModules");
+        const spy2 = vi.spyOn(moduleRegistry2, "registerModules");
+
+        const runtime = new DummyRuntime();
+
+        const manager = new ModuleManager(runtime, [moduleRegistry1, moduleRegistry2]);
+
+        const fct1 = () => {};
+
+        await manager.registerModules([{ registryId: "constructor", definition: fct1 }]);
+
+        expect(spy1).toHaveBeenCalledExactlyOnceWith(runtime, [fct1], undefined);
+        expect(spy2).toHaveBeenCalledExactlyOnceWith(runtime, [], undefined);
+    });
+
     test.concurrent("when an unmanaged errors is thrown, the error bubbles up", async ({ expect }) => {
         const moduleRegistry1 = new DummyModuleRegistry("registry-1");
         const moduleRegistry2 = new DummyModuleRegistry("registry-2");
