@@ -58,7 +58,7 @@ Use **agent-browser** (see `.claude/skills/agent-browser/`, linked there by `pnp
 A test that fails only in `react-compiler` means the code breaks an assumption of the compiler. Two patterns found so far:
 
 - **A getter that throws, read behind a guard inside an effect** (`runtime.mswState`, `runtime.featureFlagSetSnapshot`). The compiler reads the getter while rendering, ahead of the guard. Move the access into a plain function declared outside the hook.
-- **Mutable state of the runtime read while rendering** (`runtime.appRouterStore.state`). The compiler caches the value on the identity of `runtime` and never sees the change. Subscribe with `useSyncExternalStore` ([ADR-0021](../adr/0021-use-sync-external-store.md)).
+- **Mutable state of the runtime read while rendering** (`runtime.appRouterStore.state`). The compiler caches the value on the identity of `runtime` and never sees the change. Read the value from React state when it is already there (`useAppRouterState()`), otherwise subscribe with `useSyncExternalStore` ([ADR-0021](../adr/0021-use-sync-external-store.md)).
 
 Run a single project with `pnpm vitest --config vitest.config.ts --no-watch --project react-compiler` from `packages/firefly`.
 
