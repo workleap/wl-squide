@@ -267,15 +267,23 @@ export function useMswStatusDispatcher(runtime: FireflyRuntime, isMswReadyValue:
 
     useEffect(() => {
         if (runtime.isMswEnabled) {
-            if (!isMswReadyValue) {
-                runtime.mswState.registerMswReadyListener(dispatchMswReady);
-            }
-
-            return () => {
-                runtime.mswState.removeMswReadyListener(dispatchMswReady);
-            };
+            return subscribeToMswReady(runtime, isMswReadyValue, dispatchMswReady);
         }
     }, [runtime, isMswReadyValue, dispatchMswReady]);
+}
+
+// "mswState" throws without an MSW plugin. Do not inline this function into the effect: React Compiler
+// would read the getter while rendering, ahead of the "isMswEnabled" check.
+function subscribeToMswReady(runtime: FireflyRuntime, isMswReadyValue: boolean, listener: () => void) {
+    const mswState = runtime.mswState;
+
+    if (!isMswReadyValue) {
+        mswState.registerMswReadyListener(listener);
+    }
+
+    return () => {
+        mswState.removeMswReadyListener(listener);
+    };
 }
 
 // A plugin without "isReady" is always ready.
@@ -371,13 +379,21 @@ export function useFeatureFlagsUpdatedDispatcher(runtime: FireflyRuntime, dispat
 
     useEffect(() => {
         if (runtime.isLaunchDarklyEnabled) {
-            runtime.featureFlagSetSnapshot.registerSnapshotChangedListener(dispatchFeatureFlagsUpdated);
-
-            return () => {
-                runtime.featureFlagSetSnapshot.removeSnapshotChangedListener(dispatchFeatureFlagsUpdated);
-            };
+            return subscribeToFeatureFlagsUpdated(runtime, dispatchFeatureFlagsUpdated);
         }
     }, [runtime, dispatchFeatureFlagsUpdated]);
+}
+
+// "featureFlagSetSnapshot" throws without a LaunchDarkly plugin. Do not inline this function into the effect,
+// for the same reason as "subscribeToMswReady".
+function subscribeToFeatureFlagsUpdated(runtime: FireflyRuntime, listener: FeatureFlagSetSnapshotChangedListener) {
+    const snapshot = runtime.featureFlagSetSnapshot;
+
+    snapshot.registerSnapshotChangedListener(listener);
+
+    return () => {
+        snapshot.removeSnapshotChangedListener(listener);
+    };
 }
 
 function useBootstrappingCompletedDispatcher(waitState: AppRouterWaitState, state: AppRouterState) {

@@ -1,6 +1,7 @@
 import { useRuntime, type ModuleRegistrationError } from "@squide/core";
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useSyncExternalStore } from "react";
 import type { FireflyRuntime } from "./FireflyRuntime.tsx";
+import { useAppRouterStore } from "./useAppRouterStore.ts";
 import { useCanRegisterDeferredRegistrations } from "./useCanRegisterDeferredRegistrations.ts";
 import { useCanUpdateDeferredRegistrations } from "./useCanUpdateDeferredRegistrations.ts";
 import { useRegisterDeferredRegistrations } from "./useRegisterDeferredRegistrations.ts";
@@ -21,6 +22,13 @@ export function useDeferredRegistrations(data?: unknown, { onError }: UseDeferre
 
     const registerDeferredRegistrations = useRegisterDeferredRegistrations();
     const updateDeferredRegistrations = useUpdateDeferredRegistrations();
+
+    const appRouterStore = useAppRouterStore();
+
+    const subscribeToAppRouterStore = useCallback((callback: () => void) => appRouterStore.subscribe(() => callback()), [appRouterStore]);
+
+    // Using the timestamp because the actual feature flags are not forwarded to the deferred registrations.
+    const featureFlagsUpdatedAt = useSyncExternalStore(subscribeToAppRouterStore, () => appRouterStore.state.featureFlagsUpdatedAt);
 
     useEffect(() => {
         if (canRegisterDeferredRegistrations) {
@@ -74,8 +82,7 @@ export function useDeferredRegistrations(data?: unknown, { onError }: UseDeferre
         data,
         onError,
         runtime,
-        // Trigger this closure when the feature flags changed. Using the timestamp because the
-        // actual feature flags are not forwarded to the deferred registrations.
-        runtime.appRouterStore.state.featureFlagsUpdatedAt
+        // Trigger this closure when the feature flags changed.
+        featureFlagsUpdatedAt
     ]);
 }

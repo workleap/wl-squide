@@ -51,5 +51,16 @@ Use **agent-browser** (see `.claude/skills/agent-browser/`, linked there by `pnp
 - `@vitejs/plugin-react` for React support in tests
 - CI runs tests incrementally on PRs (only diverging packages) and fully on main
 
+### React Compiler project (`@squide/firefly`)
+
+`packages/firefly/vitest.config.ts` runs every test twice, as two Vitest projects: `default`, and `react-compiler`, which first compiles the source of every workspace package with SWC's React Compiler (`jsc.transform.reactCompiler`). Squide is published uncompiled, but an application can compile it. Never remove the `react-compiler` project to make a test pass.
+
+A test that fails only in `react-compiler` means the code breaks an assumption of the compiler. Two patterns found so far:
+
+- **A getter that throws, read behind a guard inside an effect** (`runtime.mswState`, `runtime.featureFlagSetSnapshot`). The compiler reads the getter while rendering, ahead of the guard. Move the access into a plain function declared outside the hook.
+- **Mutable state of the runtime read while rendering** (`runtime.appRouterStore.state`). The compiler caches the value on the identity of `runtime` and never sees the change. Subscribe with `useSyncExternalStore` ([ADR-0021](../adr/0021-use-sync-external-store.md)).
+
+Run a single project with `pnpm vitest --config vitest.config.ts --no-watch --project react-compiler` from `packages/firefly`.
+
 ---
 *See [CLAUDE.md](../../CLAUDE.md) for navigation.*
