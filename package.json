@@ -43,6 +43,7 @@
     "devDependencies": {
         "@changesets/changelog-github": "1.0.1",
         "@changesets/cli": "3.0.3",
+        "@swc/core": "1.16.22",
         "@types/node": "26.6.6",
         "@workleap/typescript-configs": "5.2.1",
         "agent-browser": "0.44.0",
