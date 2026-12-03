@@ -10,6 +10,9 @@ export function useEnvironmentVariable<T extends EnvironmentVariableKey>(key: T)
 }
 
 export function useEnvironmentVariables() {
+    // The environment variables change while the runtime instance stays the same: React Compiler must not cache them.
+    "use no memo";
+
     const runtime = useRuntime();
     const plugin = getEnvironmentVariablesPlugin(runtime);
 

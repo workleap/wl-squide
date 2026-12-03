@@ -51,5 +51,19 @@ Use **agent-browser** (see `.claude/skills/agent-browser/`, linked there by `pnp
 - `@vitejs/plugin-react` for React support in tests
 - CI runs tests incrementally on PRs (only diverging packages) and fully on main
 
+### React Compiler project
+
+The packages with React hook or component tests (`firefly`, `react-router`, `launch-darkly`, `firefly-storybook`) run every test twice, as two Vitest projects: `default`, and `react-compiler`, which first compiles the source of every workspace package with SWC's React Compiler (`jsc.transform.reactCompiler`). The projects are defined once in `vitest.react-compiler.ts` at the root of the repository and referenced by `test.projects` in the package's `vitest.config.ts`. Squide is published uncompiled, but an application can compile it. Never remove the `react-compiler` project to make a test pass.
+
+A package that gets its first hook or component test must reference the projects too. The hooks of `env-vars` are tested from `packages/firefly/tests`.
+
+A test that fails only in `react-compiler` means the code breaks an assumption of the compiler. Three patterns found so far:
+
+- **A getter that throws, read behind a guard inside an effect** (`runtime.mswState`, `runtime.featureFlagSetSnapshot`). The compiler reads the getter while rendering, ahead of the guard. Move the access into a plain function declared outside the hook.
+- **Mutable state of the runtime in a dependency array** (`runtime.appRouterStore.state`). The compiler caches the array on the identity of `runtime` and never sees the change. Read the value from React state when it is already there (`useAppRouterState()`), otherwise subscribe with `useSyncExternalStore` ([ADR-0021](../adr/0021-use-sync-external-store.md)).
+- **A hook that returns the result of a runtime call** (`runtime.getNavigationItems()`, `plugin.getVariables()`), when that result changes over time. The compiler caches the result on the identity of `runtime`. Add the `"use no memo"` directive to the hook. A result that never changes once available (`runtime.getPlugin()`, `plugin.getInstance()`) is safe to cache.
+
+Run a single project with `pnpm vitest --config vitest.config.ts --no-watch --project react-compiler` from the package's folder.
+
 ---
 *See [CLAUDE.md](../../CLAUDE.md) for navigation.*

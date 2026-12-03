@@ -221,14 +221,15 @@ test("when local modules are ready, msw is ready, and the feature flags changed,
     // @ts-ignore
     rerender({ state: state2, dispatch, data: initialData });
 
-    // Step 3: Feature flags change — dispatch to the runtime store to update featureFlagsUpdatedAt,
-    // which is a direct dependency of the update effect.
-    runtime.appRouterStore.dispatch({ type: "feature-flags-updated" });
+    // Step 3: Feature flags change — the reducer sets featureFlagsUpdatedAt, which is a dependency of the update effect.
+    const state3 = createDefaultAppRouterState();
+    state3.areModulesReady = true;
+    state3.featureFlagsUpdatedAt = Date.now();
 
     // Ignoring "dispatch is used before being assigned" because it will always being assigned through the dispatchProxyFactory function.
     // eslint-disable-next-line @typescript-eslint/ban-ts-comment
     // @ts-ignore
-    rerender({ state: state2, dispatch, data: initialData });
+    rerender({ state: state3, dispatch, data: initialData });
 
     await waitFor(() => expect(dispatch).toHaveBeenLastCalledWith({ type: "deferred-registrations-updated" }));
 });

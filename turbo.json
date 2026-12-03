@@ -57,6 +57,7 @@
         },
         "test": {
             "dependsOn": ["transit"],
+            "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/vitest.react-compiler.ts"],
             "outputs": ["node_modules/.cache/vitest/**"]
         }
     }

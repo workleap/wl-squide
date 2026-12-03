@@ -1,5 +1,6 @@
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
+import { reactCompilerProjects } from "../../vitest.react-compiler.ts";
 
 export default defineConfig({
     test: {
@@ -9,7 +10,8 @@ export default defineConfig({
         setupFiles: ["./vitest-setup.ts"],
         // Vitest 5 clears all mocks between tests by default, which races with "test.concurrent".
         clearMocks: false,
-        reporters: "verbose"
+        reporters: "verbose",
+        projects: reactCompilerProjects
     },
     cacheDir: "./node_modules/.cache/vitest",
     plugins: [react()]
