@@ -62,6 +62,8 @@ export default defineConfig({
         "typescript/no-import-type-side-effects": "error",
         "typescript/no-explicit-any": "warn",
         "typescript/no-unsafe-type-assertion": "off",
+        // Runtimes and plugins are downcast from their base type (`useRuntime() as FireflyRuntime`) on purpose.
+        "typescript/no-unsafe-class-instance-assignment": "off",
         "typescript/consistent-return": "off",
         "typescript/no-misused-promises": ["warn", { checksVoidReturn: { attributes: false } }],
         "typescript/return-await": "warn",

@@ -36,9 +36,9 @@
         "@squide/core": "workspace:^"
     },
     "devDependencies": {
-        "@rsbuild/core": "2.3.4",
-        "@rslib/core": "1.0.7",
-        "@types/node": "26.6.6",
+        "@rsbuild/core": "2.3.7",
+        "@rslib/core": "1.1.0",
+        "@types/node": "26.6.11",
         "@workleap/rslib-configs": "2.1.3",
         "@workleap/typescript-configs": "5.2.1",
         "typescript": "7.0.2"

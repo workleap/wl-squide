@@ -16,12 +16,12 @@
         "@squide/i18next": "workspace:*"
     },
     "devDependencies": {
-        "@types/node": "26.6.6",
+        "@types/node": "26.6.11",
         "@workleap/typescript-configs": "5.2.1",
         "typescript": "7.0.2"
     },
     "peerDependencies": {
-        "i18next": "^27.2.7",
+        "i18next": "^27.2.10",
         "i18next-browser-languagedetector": "^8.3.1",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
