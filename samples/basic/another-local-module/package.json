@@ -21,18 +21,18 @@
     "devDependencies": {
         "@react-aria/toast": "3.1.1",
         "@react-stately/toast": "3.2.1",
-        "@rsbuild/core": "2.3.4",
-        "@rspack/core": "2.3.4",
-        "@types/node": "26.6.6",
-        "@types/react": "19.3.0",
+        "@rsbuild/core": "2.3.7",
+        "@rspack/core": "2.3.5",
+        "@types/node": "26.6.11",
+        "@types/react": "19.3.3",
         "@types/react-dom": "19.3.0",
         "@workleap/browserslist-config": "3.1.0",
-        "@workleap/rsbuild-configs": "5.1.4",
+        "@workleap/rsbuild-configs": "5.1.5",
         "@workleap/typescript-configs": "5.2.1",
         "browserslist": "4.29.6",
         "react": "19.3.1",
         "react-dom": "19.3.1",
-        "react-router": "8.5.2",
+        "react-router": "8.5.3",
         "typescript": "7.0.2"
     },
     "peerDependencies": {
@@ -40,6 +40,6 @@
         "@react-stately/toast": "^3.2.1",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
-        "react-router": "^8.5.2"
+        "react-router": "^8.5.3"
     }
 }
