@@ -1,5 +1,14 @@
 # @squide/firefly
 
+## 20.1.9
+
+### Patch Changes
+
+- [#828](https://github.com/workleap/wl-squide/pull/828) [`bf0c733`](https://github.com/workleap/wl-squide/commit/bf0c73306fa759f0c53cf09b1c27ba34b3d8b019) Thanks [@claude](https://github.com/apps/claude)! - Updated dependencies to their latest versions.
+- Updated dependencies [[`bf0c733`](https://github.com/workleap/wl-squide/commit/bf0c73306fa759f0c53cf09b1c27ba34b3d8b019)]:
+  - @squide/msw@5.0.6
+  - @squide/react-router@10.2.9
+
 ## 20.1.8
 
 ### Patch Changes
