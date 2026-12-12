@@ -1,5 +1,11 @@
 # @squide/i18next
 
+## 4.0.5
+
+### Patch Changes
+
+- [#828](https://github.com/workleap/wl-squide/pull/828) [`bf0c733`](https://github.com/workleap/wl-squide/commit/bf0c73306fa759f0c53cf09b1c27ba34b3d8b019) Thanks [@claude](https://github.com/apps/claude)! - Updated dependencies to their latest versions.
+
 ## 4.0.4
 
 ### Patch Changes
