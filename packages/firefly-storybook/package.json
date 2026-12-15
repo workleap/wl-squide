@@ -1,6 +1,6 @@
 {
     "name": "@squide/firefly-storybook",
-    "version": "4.0.7",
+    "version": "5.0.0",
     "description": "Squide firefly helpers for Storybook.",
     "license": "Apache-2.0",
     "author": "Workleap",

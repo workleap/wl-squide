@@ -1,5 +1,13 @@
 # @squide/msw
 
+## 5.0.7
+
+### Patch Changes
+
+- [#830](https://github.com/workleap/wl-squide/pull/830) [`705632c`](https://github.com/workleap/wl-squide/commit/705632c5836c7daea9b45fb6f4c008f2403df414) Thanks [@claude](https://github.com/apps/claude)! - Updated dependencies to their latest versions.
+  
+  `@squide/firefly-storybook` now requires Storybook 11: the `storybook` and `@storybook/react` peer dependency ranges moved from `^10` to `^11.0.3`.
+
 ## 5.0.6
 
 ### Patch Changes
