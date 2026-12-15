@@ -21,8 +21,8 @@
     "devDependencies": {
         "@react-aria/toast": "3.1.1",
         "@react-stately/toast": "3.2.1",
-        "@rsbuild/core": "2.3.7",
-        "@rspack/core": "2.3.5",
+        "@rsbuild/core": "2.3.9",
+        "@rspack/core": "2.3.7",
         "@types/node": "26.6.11",
         "@types/react": "19.3.3",
         "@types/react-dom": "19.3.0",
