@@ -299,9 +299,11 @@ If you encounter issues configuring Rsbuild, refer to the [Rsbuild](https://rsbu
 
 Next, add a new `dev-isolated` script to the `package.json` file to start the local development server in **isolation**:
 
-```json !#2 local-module/package.json
+```json !#3 local-module/package.json
 {
-    "dev-isolated": "rsbuild dev --config ./rsbuild.dev.ts"
+    "scripts": {
+        "dev-isolated": "rsbuild dev --config ./rsbuild.dev.ts"
+    }
 }
 ```
 

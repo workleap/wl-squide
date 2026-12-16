@@ -821,7 +821,9 @@ export default defineConfig({
 ```json
 // local-module/package.json
 {
-    "dev-isolated": "rsbuild dev --config ./rsbuild.dev.ts"
+    "scripts": {
+        "dev-isolated": "rsbuild dev --config ./rsbuild.dev.ts"
+    }
 }
 ```
 
