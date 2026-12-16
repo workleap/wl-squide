@@ -1,5 +1,11 @@
 # @squide/firefly
 
+## 20.1.11
+
+### Patch Changes
+
+- [#832](https://github.com/workleap/wl-squide/pull/832) [`b07775a`](https://github.com/workleap/wl-squide/commit/b07775adc4edfd54a3f235f6eb30293ae73366e7) Thanks [@patricklafrance](https://github.com/patricklafrance)! - Updated the `workleap-squide` agent skill: the host setup uses a plain Rsbuild configuration instead of the `@workleap/rsbuild-configs` and `@workleap/browserslist-config` packages, and the getting-started template, which no longer exists, is removed.
+
 ## 20.1.10
 
 ### Patch Changes
