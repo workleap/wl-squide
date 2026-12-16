@@ -1,0 +1,11 @@
+{
+    "name": "@tooling/typescript-config",
+    "version": "0.0.0",
+    "private": true,
+    "description": "TypeScript configuration of the packages and the samples.",
+    "license": "Apache-2.0",
+    "author": "Workleap",
+    "exports": {
+        "./base.json": "./base.json"
+    }
+}

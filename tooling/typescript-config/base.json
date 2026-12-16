@@ -1,0 +1,29 @@
+{
+    "$schema": "https://json.schemastore.org/tsconfig",
+    "compilerOptions": {
+        "allowImportingTsExtensions": true,
+        "moduleResolution": "NodeNext",
+        "module": "NodeNext",
+        "target": "ESNext",
+        "lib": ["dom", "dom.iterable", "esnext"],
+        "types": ["node"],
+        "jsx": "react-jsx",
+
+        "isolatedModules": true,
+        "erasableSyntaxOnly": true,
+        "allowSyntheticDefaultImports": true,
+        "resolveJsonModule": true,
+
+        "strict": true,
+
+        "allowJs": true,
+        "checkJs": false,
+
+        "esModuleInterop": true,
+        "skipLibCheck": true,
+        "forceConsistentCasingInFileNames": true,
+
+        "noEmit": true,
+        "sourceMap": false
+    }
+}

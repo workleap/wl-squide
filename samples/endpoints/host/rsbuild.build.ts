@@ -1,5 +1,5 @@
 import { loadEnv } from "@rsbuild/core";
-import { defineBuildConfig } from "@workleap/rsbuild-configs";
+import { defineBuildConfig } from "@tooling/rsbuild-config";
 import path from "node:path";
 
 const { parsed } = loadEnv({

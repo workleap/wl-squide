@@ -16,8 +16,8 @@
         "@squide/i18next": "workspace:*"
     },
     "devDependencies": {
+        "@tooling/typescript-config": "workspace:*",
         "@types/node": "26.6.11",
-        "@workleap/typescript-configs": "5.2.1",
         "typescript": "7.0.2"
     },
     "peerDependencies": {

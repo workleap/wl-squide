@@ -16,6 +16,12 @@ export default {
             label: "Samples and Getting Started templates should pin devDependencies."
         },
         {
+            packages: ["@tooling/*"],
+            dependencyTypes: ["prod", "dev"],
+            range: "",
+            label: "Tooling packages should pin dependencies and devDependencies."
+        },
+        {
             packages: ["@basic/host", "@endpoints/host", "@endpoints/express-server", "@storybook/app", "@storybook/host", "@getting-started/host"],
             dependencyTypes: ["prod", "dev"],
             range: "",

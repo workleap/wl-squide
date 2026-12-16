@@ -1,0 +1,10 @@
+{
+    "name": "@tooling/browserslist-config",
+    "version": "0.0.0",
+    "private": true,
+    "description": "Browserslist targets of the sample applications.",
+    "license": "Apache-2.0",
+    "author": "Workleap",
+    "type": "commonjs",
+    "exports": "./index.js"
+}

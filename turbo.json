@@ -52,7 +52,7 @@
             "outputs": ["node_modules/.cache/tsbuildinfo.json"]
         },
         "//#syncpack": {
-            "inputs": [".syncpackrc.js", "package.json", "packages/**/package.json", "samples/**/package.json"],
+            "inputs": [".syncpackrc.js", "package.json", "packages/**/package.json", "samples/**/package.json", "tooling/**/package.json"],
             "outputs": []
         },
         "test": {

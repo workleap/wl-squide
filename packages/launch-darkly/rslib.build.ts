@@ -1,6 +1,3 @@
-import { defineBuildConfig } from "@workleap/rslib-configs";
-import path from "node:path";
+import { defineBuildConfig } from "@tooling/rslib-config";
 
-export default defineBuildConfig({
-    tsconfigPath: path.resolve("./tsconfig.build.json")
-});
+export default defineBuildConfig();

@@ -1,1 +1,1 @@
-extends @workleap/browserslist-config
+extends @tooling/browserslist-config

@@ -4,20 +4,25 @@
 
 | Layer | Tool | Config |
 |-------|------|--------|
-| Library packages | Rslib | Each package has `rslib.build.ts` |
+| Library packages | Rslib | Each package has `rslib.build.ts`, which calls `@tooling/rslib-config` |
 | Monorepo orchestration | Turborepo | `turbo.json` task graph |
-| Sample apps | Rsbuild | `@workleap/rsbuild-configs` |
+| Sample apps | Rsbuild | Each app has `rsbuild.*.ts` files, which call `@tooling/rsbuild-config` |
 
-The sample applications use `defineDevConfig` / `defineBuildConfig` from `@workleap/rsbuild-configs`.
+## Owned Configs (`tooling/`)
 
-## Shared Configs (`workleap/wl-web-configs`)
+The repo owns its build, TypeScript and Browserslist configs, as private workspace packages under `tooling/`. See [ODR-0013](../odr/0013-own-build-and-typescript-configs.md). Do NOT use the `@workleap/*` config packages of `workleap/wl-web-configs` in `packages/` or `samples/`.
 
-The repo uses shared configuration packages from [`workleap/wl-web-configs`](https://github.com/workleap/wl-web-configs):
+| Package | Exports | Used by |
+|---------|---------|---------|
+| `@tooling/typescript-config` | `base.json` | Every `tsconfig.json` and `tsconfig.build.json` (`"extends": "@tooling/typescript-config/base.json"`) |
+| `@tooling/rslib-config` | `defineBuildConfig({ react })` | `rslib.build.ts` of every package |
+| `@tooling/rsbuild-config` | `defineDevConfig`, `defineBuildConfig`, `defineStorybookConfig` | `rsbuild.*.ts` of the samples |
+| `@tooling/browserslist-config` | The browser targets | `.browserslistrc` of the sample applications (`extends @tooling/browserslist-config`) |
 
-- `@workleap/typescript-configs` — TypeScript base configurations
-- `@workleap/rslib-configs` — Rslib base presets for library builds
-- `@workleap/rsbuild-configs` — Rsbuild base presets for the sample applications
-- `@workleap/browserslist-config` — shared browserslist targets
+- A project references them as `workspace:*` devDependencies.
+- They are never published and have no build step: `exports` points to the source.
+- Each one only has the options the repo uses. Add an option when a project needs one.
+- `templates/` projects are standalone starters, so they still use the `@workleap/*` config packages.
 
 ## Linting and Formatting
 

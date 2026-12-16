@@ -24,11 +24,11 @@
     },
     "devDependencies": {
         "@rsbuild/core": "2.3.9",
+        "@tooling/rsbuild-config": "workspace:*",
+        "@tooling/typescript-config": "workspace:*",
         "@types/node": "26.6.11",
         "@types/react": "19.3.3",
         "@types/react-dom": "19.3.0",
-        "@workleap/rsbuild-configs": "5.1.5",
-        "@workleap/typescript-configs": "5.2.1",
         "http-server": "14.1.1",
         "typescript": "7.0.2"
     },

@@ -1,4 +1,4 @@
-import { defineDevConfig } from "@workleap/rsbuild-configs";
+import { defineDevConfig } from "@tooling/rsbuild-config";
 
 export default defineDevConfig({
     overlay: false,
