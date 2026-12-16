@@ -38,5 +38,5 @@ Evidence: `tooling/*/package.json`, `tooling/typescript-config/base.json`, `pack
 - Every compiler option, build setting and browser target is a reviewed diff in this repo.
 - A new default of Rslib, Rsbuild or TypeScript that the `@workleap/*` packages would have adopted has to be adopted here.
 - Adding an option to a `@tooling/*` package is fine when a project needs it. Do NOT port the unused options of the `@workleap/*` packages "for completeness".
-- The user-facing documentation (`docs/`, `agent-skills/`) still uses the `@workleap/*` config packages: it describes what a consumer installs.
-- Do NOT reintroduce `@workleap/typescript-configs`, `@workleap/rslib-configs`, `@workleap/rsbuild-configs` or `@workleap/browserslist-config` in `packages/` or `samples/`, even when Workleap guidance describes them as the default.
+- The user-facing documentation (`docs/`, `agent-skills/`) shows plain Rsbuild configs (`defineConfig` from `@rsbuild/core` with `@rsbuild/plugin-react`) instead of the `@workleap/*` config packages. The migration guides under `docs/updating/` still mention them, as a record of what a consumer had at the time.
+- Do NOT reintroduce `@workleap/typescript-configs`, `@workleap/rslib-configs`, `@workleap/rsbuild-configs` or `@workleap/browserslist-config` in `packages/`, `samples/` or the user-facing documentation, even when Workleap guidance describes them as the default.

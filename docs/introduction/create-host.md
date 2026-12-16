@@ -12,7 +12,7 @@ Let's begin by creating the application that will serve as the entry point for o
 Create a new application (we'll refer to ours as `host`), then open a terminal at the root of the new solution and install the following packages:
 
 ```bash
-pnpm add -D @workleap/rsbuild-configs @workleap/browserslist-config @rsbuild/core @rspack/core browserslist typescript @types/react @types/react-dom
+pnpm add -D @rsbuild/core @rsbuild/plugin-react typescript @types/react @types/react-dom
 pnpm add @squide/firefly @tanstack/react-query react react-dom react-router msw launchdarkly-js-client-sdk
 ```
 
@@ -30,7 +30,6 @@ host
 ├──── HomePage.tsx
 ├──── index.tsx
 ├──── register.tsx
-├── .browserslistrc
 ├── rsbuild.dev.ts
 ├── rsbuild.build.ts
 ├── package.json
@@ -291,7 +290,7 @@ export const registerHost: ModuleRegisterFunction<FireflyRuntime> = runtime => {
 ## Configure Rsbuild
 
 !!!tip
-For additional information about this Rsbuild setup, refer to the [development](https://workleap.github.io/wl-web-configs/rsbuild/configure-dev/) and [production](https://workleap.github.io/wl-web-configs/rsbuild/configure-build/) configuration documentation of the [Web Configs](https://workleap.github.io/wl-web-configs/rsbuild) libraries.
+For additional information about this Rsbuild setup, refer to the [Rsbuild](https://rsbuild.rs/config/) configuration documentation.
 !!!
 
 First, open the `public/index.html` file created at the beginning of this guide and copy/paste the following template:
@@ -307,30 +306,36 @@ First, open the `public/index.html` file created at the beginning of this guide 
 </html>
 ```
 
-Then, open the `.browserslist` file and copy/paste the following content:
-
-```!#1 host/.browserslistrc
-extends @workleap/browserslist-config
-```
-
 ### Development configuration
 
-To configure Rsbuild for a **development** environment, open the `rsbuild.dev.ts` file and use the [defineDevConfig](https://workleap.github.io/wl-web-configs/rsbuild/configure-dev/#rsbuilddevts) function to configure Rsbuild:
+To configure Rsbuild for a **development** environment, open the `rsbuild.dev.ts` file and use the [defineConfig](https://rsbuild.rs/config/) function to configure Rsbuild:
 
-```ts !#3 host/rsbuild.dev.ts
-import { defineDevConfig } from "@workleap/rsbuild-configs";
+```ts host/rsbuild.dev.ts
+import { defineConfig } from "@rsbuild/core";
+import { pluginReact } from "@rsbuild/plugin-react";
 
-export default defineDevConfig();
+export default defineConfig({
+    plugins: [pluginReact()],
+    html: {
+        template: "./public/index.html"
+    }
+});
 ```
 
 ### Build configuration
 
-To configure Rsbuild for a **build** environment, open the `rsbuild.build.ts` file and use the [defineBuildConfig](https://workleap.github.io/wl-web-configs/rsbuild/configure-build/#rsbuildbuildts) function to configure Rsbuild:
+To configure Rsbuild for a **build** environment, open the `rsbuild.build.ts` file and use the [defineConfig](https://rsbuild.rs/config/) function to configure Rsbuild:
 
-```ts !#3 host/rsbuild.build.ts
-import { defineBuildConfig } from "@workleap/rsbuild-configs";
+```ts host/rsbuild.build.ts
+import { defineConfig } from "@rsbuild/core";
+import { pluginReact } from "@rsbuild/plugin-react";
 
-export default defineBuildConfig();
+export default defineConfig({
+    plugins: [pluginReact()],
+    html: {
+        template: "./public/index.html"
+    }
+});
 ```
 
 ## Add CLI scripts

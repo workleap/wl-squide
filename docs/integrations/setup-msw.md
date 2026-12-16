@@ -80,18 +80,25 @@ Then, update the `dev` PNPM script to define with `cross-env` an `USE_MSW` envir
 
 Finally, update the development [Rsbuild](https://rsbuild.dev/) configuration file to include the `USE_MSW` environment variable into the application bundles:
 
-```js !#5
-import { defineDevConfig } from "@workleap/rsbuild-configs";
+```js !#9-13
+import { defineConfig } from "@rsbuild/core";
+import { pluginReact } from "@rsbuild/plugin-react";
 
-export default defineDevConfig({
-    environmentVariables: {
-        "USE_MSW": process.env.USE_MSW === "true"
+export default defineConfig({
+    plugins: [pluginReact()],
+    html: {
+        template: "./public/index.html"
+    },
+    source: {
+        define: {
+            "process.env.USE_MSW": JSON.stringify(process.env.USE_MSW === "true")
+        }
     }
 });
 ```
 
 !!!tip
-For additional information about the `environmentVariables` predefined option, refer to the [Rsbuild configuration documentation](https://workleap.github.io/wl-web-configs/rsbuild/configure-dev/#define-environment-variables).
+For additional information about the `source.define` option, refer to the [Rsbuild documentation](https://rsbuild.rs/config/source/define).
 !!!
 
 !!!tip
