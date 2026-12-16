@@ -10,7 +10,7 @@
 
 ## Owned Configs (`tooling/`)
 
-The repo owns its build, TypeScript and Browserslist configs, as private workspace packages under `tooling/`. See [ODR-0013](../odr/0013-own-build-and-typescript-configs.md). Do NOT use the `@workleap/*` config packages of `workleap/wl-web-configs` in `packages/` or `samples/`.
+The repo owns its build, TypeScript and Browserslist configs, as private workspace packages under `tooling/`. Do NOT use the `@workleap/*` config packages of `workleap/wl-web-configs` in `packages/` or `samples/`.
 
 | Package | Exports | Used by |
 |---------|---------|---------|

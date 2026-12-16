@@ -4,7 +4,7 @@
 
 accepted
 
-The shared configuration part of this decision (`@workleap/rslib-configs`) is superseded by [ODR-0013](./0013-own-build-and-typescript-configs.md): the Rslib configuration now comes from the `@tooling/rslib-config` workspace package. Rslib itself stays.
+The shared Rslib configuration now comes from the `@tooling/rslib-config` workspace package instead of `@workleap/rslib-configs`.
 
 ## Context
 
