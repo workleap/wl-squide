@@ -6,7 +6,8 @@ import { defineEnvironmentVariables } from "./environmentVariables.ts";
 export function defineStorybookConfig(): RsbuildConfig {
     return defineConfig({
         dev: {
-            lazyCompilation: true
+            // Lazy compilation conflicts with the top-level await of the story files and fails with "RuntimeError: factory is undefined".
+            lazyCompilation: false
         },
         source: {
             define: defineEnvironmentVariables({})
