@@ -106,6 +106,17 @@ const runtime = initializeFirefly({
 });
 ```
 
+Define `process.env.USE_MSW` in the development and build Rsbuild configs. An undefined `process.env` variable throws in the browser:
+
+```ts
+// rsbuild.dev.ts and rsbuild.build.ts
+source: {
+    define: {
+        "process.env.USE_MSW": JSON.stringify(process.env.USE_MSW === "true")
+    }
+}
+```
+
 ### Register Handlers in Module
 
 ```tsx
