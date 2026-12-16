@@ -23,13 +23,21 @@ The repo owns its build, TypeScript and Browserslist configs, as private workspa
 - They are never published and have no build step: `exports` points to the source.
 - Each one only has the options the repo uses. Add an option when a project needs one.
 
+## Turborepo Task Graph
+
+- `transit` (`dependsOn: ["^transit"]`, no outputs) chains every workspace dependency, so a change to a dependency invalidates the cache of the tasks that depend on it.
+- `typecheck`, `test` and `build-isolated` depend on `transit`. Do NOT remove that dependency: a change to a workspace dependency (e.g., `@tooling/rsbuild-config` or a `@squide/*` package) would restore stale results from the cache.
+- `build` depends on `^build`; `dev` is uncached and persistent.
+
+See `turbo.json` for the full graph.
+
 ## Linting and Formatting
 
 Linting uses [oxlint](https://oxc.rs/docs/guide/usage/linter) (type-aware through `oxlint-tsgolint`) and formatting uses [oxfmt](https://oxc.rs/docs/guide/usage/formatter), each from a single root config: `oxlint.config.ts` and `oxfmt.config.ts`. Packages and samples have no lint config of their own. Both run as root Turborepo tasks (`//#oxlint`, `//#oxfmt:check`). See [ODR-0011](../odr/0011-oxlint-and-oxfmt.md).
 
 ## Relevant Files
 
-- `turbo.json` — task definitions and caching
+- `turbo.json` — task definitions and caching. `globalPassThroughEnv` passes `USERNAME` through Turborepo's strict env mode. Do NOT remove it: a user-level `.npmrc` that references `${USERNAME}` makes every pnpm process spawned by turbo warn `Failed to replace env in config`.
 
 ---
 *See [ARCHITECTURE.md](../ARCHITECTURE.md) for full context.*
