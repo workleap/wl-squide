@@ -35,7 +35,7 @@ When possible, the packages and the sample applications' projects are configured
 
 ## Project overview
 
-This project is split into three major sections, [packages/](packages/), [samples/](samples/) and [templates/](templates/).
+This project is split into two major sections, [packages/](packages/) and [samples/](samples/).
 
 ### Packages
 

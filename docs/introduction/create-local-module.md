@@ -4,14 +4,6 @@ order: 80
 
 # Create a local module
 
-!!!info Use an existing template
-We highly recommend going through the entire getting started guide. However, if you prefer to scaffold the application we'll be building, a template is available with [degit](https://github.com/Rich-Harris/degit):
-
-```bash
-pnpx degit https://github.com/workleap/wl-squide/templates/getting-started
-```
-!!!
-
 Local modules expose a `registration` function to the host application's bootstrapping code. A local module can be a standalone package, a sibling package in a monorepo, or even a local folder within the host application.
 
 Let's add a local module to demonstrate how it's done!

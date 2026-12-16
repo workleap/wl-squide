@@ -50,7 +50,7 @@ Only proceed once the sets match exactly.
 
 ### 1. Read installed versions
 
-For each gated skill, grep every workspace `package.json` (root, `packages/*`, `samples/**`) for the listed package name(s) and collect every pinned version. Skip `node_modules/` and `templates/` — templates are outside the workspace and never bumped. For `pnpm`, read the version from the root `packageManager` field.
+For each gated skill, grep every workspace `package.json` (root, `packages/*`, `samples/**`, `tooling/*`) for the listed package name(s) and collect every pinned version. Skip `node_modules/`. For `pnpm`, read the version from the root `packageManager` field.
 
 ### 2. Fetch latest versions
 

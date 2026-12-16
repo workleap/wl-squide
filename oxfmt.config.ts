@@ -5,7 +5,6 @@ export default defineConfig({
         // Markdown is left alone: Retype syntax in docs/, generated CHANGELOGs and agent prose.
         "**/*.md",
         "docs/**",
-        "templates/**",
         "skills-lock.json",
         "**/mockServiceWorker.js"
     ],

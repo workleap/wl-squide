@@ -67,15 +67,7 @@ These are the principles Squide's API was designed around. Diverging occasionall
 
 ## Create an Application from Scratch
 
-### Scaffold from a template
-
-The fastest path — a working host + local module setup:
-
-```bash
-pnpx degit https://github.com/workleap/wl-squide/templates/getting-started
-```
-
-### Or build the host manually
+### Build the host
 
 Install the packages:
 

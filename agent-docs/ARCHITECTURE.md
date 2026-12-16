@@ -18,7 +18,6 @@ wl-squide/
 ├── packages/          # Publishable @squide/* packages
 ├── samples/           # Demo applications (3 variants)
 ├── tooling/           # Private config packages (TypeScript, Rslib, Rsbuild, Browserslist)
-├── templates/         # Starter project templates
 ├── docs/              # User-facing documentation (Retype)
 ├── .github/           # CI/CD workflows and prompts
 ├── agent-docs/        # AI agent detailed documentation

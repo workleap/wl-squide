@@ -5,7 +5,7 @@
         "tsBuildInfoFile": "node_modules/.cache/tsbuildinfo.json",
         "types": ["node"]
     },
-    "exclude": ["packages", "samples", "templates", "tooling", "node_modules"],
+    "exclude": ["packages", "samples", "tooling", "node_modules"],
     // Prevent TS18003 since there are no TS files at the root at the moment.
     "references": []
 }

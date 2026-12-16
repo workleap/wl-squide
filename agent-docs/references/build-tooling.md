@@ -22,7 +22,6 @@ The repo owns its build, TypeScript and Browserslist configs, as private workspa
 - A project references them as `workspace:*` devDependencies.
 - They are never published and have no build step: `exports` points to the source.
 - Each one only has the options the repo uses. Add an option when a project needs one.
-- `templates/` projects are standalone starters, so they still use the `@workleap/*` config packages.
 
 ## Linting and Formatting
 
