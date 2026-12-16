@@ -1,5 +1,11 @@
 # @squide/firefly
 
+## 20.1.12
+
+### Patch Changes
+
+- [#834](https://github.com/workleap/wl-squide/pull/834) [`d2d95b7`](https://github.com/workleap/wl-squide/commit/d2d95b735a71daa655bd6860f8610989de94ee88) Thanks [@claude](https://github.com/apps/claude)! - Updated the `workleap-squide` agent skill: added the override a React context and develop a module in isolation recipes, and set the `logLevel` option of `LogRocketLogger` in the logging example.
+
 ## 20.1.11
 
 ### Patch Changes
