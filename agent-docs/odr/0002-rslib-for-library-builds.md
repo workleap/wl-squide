@@ -23,11 +23,11 @@ Option 4. All packages use Rslib with shared configuration from `@workleap/rslib
 
 The migration from tsup to Rslib was introduced in commit `4eb46d69` (2024-12-15, PR #225) — the same commit that introduced the JIT pattern (ODR-0001). Initially, Rslib configs used raw `@rslib/core` with inline configuration (~20 lines per package). A follow-up commit (`3c6bce0cd`, 2025-01-16) migrated to `@workleap/rslib-configs`, reducing each config to 4-7 lines. The config package (`firefly-rsbuild-configs`) additionally had an `rslib.dev.ts` for watch mode during development, until the package was removed.
 
-Evidence: `packages/core/package.json` has `"build": "rslib build --config ./rslib.build.ts"`. `packages/core/rslib.build.ts` delegates to `defineBuildConfig` from `@workleap/rslib-configs` with `react: true` and a `tsconfigPath`. The changeset for the shared config migration reads: "Packages now includes source code and sourcemap."
+Evidence: `packages/core/package.json` has `"build": "rslib build --config ./rslib.build.ts"`. `packages/core/rslib.build.ts` delegates to `defineBuildConfig` from `@tooling/rslib-config` with `react: true`. The changeset for the shared config migration reads: "Packages now includes source code and sourcemap."
 
 ## Consequences
 
 - Consistency with the app bundler — sample apps use Rsbuild, libraries use Rslib, both are Rspack-based.
 - Minimal per-package configuration (4-7 lines vs. 20+ with tsup).
 - The tsup + nodemon tooling chain was eliminated entirely — Rslib handles both build and watch modes.
-- Dependency on Workleap's shared config packages (`@workleap/rslib-configs`).
+- The shared Rslib configuration is owned in the repo (`@tooling/rslib-config`); see [build-tooling.md](../references/build-tooling.md).
