@@ -7,6 +7,8 @@
 - [Data Fetching Patterns](#data-fetching-patterns)
 - [Authentication Patterns](#authentication-patterns)
 - [Error Boundary Patterns](#error-boundary-patterns)
+- [Override a React Context](#override-a-react-context)
+- [Develop a Module in Isolation](#develop-a-module-in-isolation)
 - [Testing Patterns](#testing-patterns)
 - [Common Pitfalls](#common-pitfalls)
 
@@ -676,6 +678,152 @@ export function ModuleErrorBoundary() {
             <Link to="/">Go Home</Link>
         </div>
     );
+}
+```
+
+## Override a React Context
+
+Global React contexts are usually provided at the root of the host application (around `AppRouter`). A module can override a context for its own pages by declaring a new provider directly in the route registration:
+
+```tsx
+// local-module/src/register.tsx
+import type { ModuleRegisterFunction, FireflyRuntime } from "@squide/firefly";
+import { BackgroundColorContext } from "@sample/shared";
+import { ColoredPage } from "./ColoredPage.tsx";
+import type { ReactNode } from "react";
+
+// Extract a utility component when multiple routes need the same provider.
+function RedBackground({ children }: { children: ReactNode }) {
+    return (
+        <BackgroundColorContext.Provider value="red">
+            {children}
+        </BackgroundColorContext.Provider>
+    );
+}
+
+export const register: ModuleRegisterFunction<FireflyRuntime> = runtime => {
+    runtime.registerRoute({
+        path: "/colored-page",
+        element: <RedBackground><ColoredPage /></RedBackground>
+    });
+}
+```
+
+## Develop a Module in Isolation
+
+A team should be able to develop its module without installing the host application or other modules. Extract the application shell (`RootLayout`, `RootErrorBoundary`, `AppRouter`, shell registration) from the host into a shared package (e.g. `@sample/shell` under `libs/shell`, `"exports": "./src/index.ts"`), used by both the host and the isolated modules.
+
+```tsx
+// shell/src/AppRouter.tsx — reusable router configuration wrapping the Firefly AppRouter
+import { AppRouter as FireflyAppRouter } from "@squide/firefly";
+import { createBrowserRouter } from "react-router";
+import { RouterProvider } from "react-router/dom";
+import { RootErrorBoundary } from "./RootErrorBoundary.tsx";
+
+export function AppRouter() {
+    return (
+        <FireflyAppRouter>
+            {({ rootRoute, registeredRoutes, routerProps, routerProviderProps }) => (
+                <RouterProvider
+                    router={createBrowserRouter([
+                        {
+                            element: rootRoute,
+                            errorElement: <RootErrorBoundary />,
+                            children: registeredRoutes
+                        }
+                    ], routerProps)}
+                    {...routerProviderProps}
+                />
+            )}
+        </FireflyAppRouter>
+    );
+}
+```
+
+```tsx
+// shell/src/register.tsx
+import { PublicRoutes, ProtectedRoutes, type ModuleRegisterFunction, type FireflyRuntime } from "@squide/firefly";
+import { RootLayout } from "./RootLayout.tsx";
+import { ModuleErrorBoundary } from "./ModuleErrorBoundary.tsx";
+
+export const registerShell: ModuleRegisterFunction<FireflyRuntime> = runtime => {
+    runtime.registerRoute({
+        element: <RootLayout />,
+        children: [
+            {
+                errorElement: <ModuleErrorBoundary />,
+                children: [PublicRoutes, ProtectedRoutes]
+            }
+        ]
+    }, {
+        hoist: true
+    });
+};
+```
+
+The host renders `<AppRouter />` from `@sample/shell` and registers the shell first: `initializeFirefly({ localModules: [registerShell, registerHost] })`.
+
+The local module adds `@sample/shell` as a dev dependency, installs `@rsbuild/core @rsbuild/plugin-react` as dev dependencies, and gets a `src/dev` folder (`App.tsx`, `DevHome.tsx`, `index.tsx`, `register.tsx`) plus `public/index.html` and `rsbuild.dev.ts`. The Rsbuild config only serves isolated development — a local module is usually not bundled on its own.
+
+```tsx
+// local-module/src/dev/register.tsx — development homepage
+import type { ModuleRegisterFunction, FireflyRuntime } from "@squide/firefly";
+import { DevHome } from "./DevHome.tsx";
+
+export const registerDev: ModuleRegisterFunction<FireflyRuntime> = runtime => {
+    runtime.registerRoute({
+        index: true,
+        element: <DevHome />
+    });
+}
+```
+
+```tsx
+// local-module/src/dev/index.tsx (src/dev/App.tsx renders <AppRouter /> from "@sample/shell")
+import { createRoot } from "react-dom/client";
+import { FireflyProvider, initializeFirefly } from "@squide/firefly";
+import { App } from "./App.tsx";
+import { register as registerModule } from "../register.tsx";
+import { registerDev } from "./register.tsx";
+import { registerShell } from "@sample/shell";
+
+const runtime = initializeFirefly({
+    localModules: [registerShell, registerDev, registerModule]
+});
+
+const root = createRoot(document.getElementById("root")!);
+
+root.render(
+    <FireflyProvider runtime={runtime}>
+        <App />
+    </FireflyProvider>
+);
+```
+
+```ts
+// local-module/rsbuild.dev.ts
+import { defineConfig } from "@rsbuild/core";
+import { pluginReact } from "@rsbuild/plugin-react";
+
+export default defineConfig({
+    plugins: [pluginReact()],
+    html: {
+        template: "./public/index.html"
+    },
+    source: {
+        entry: {
+            index: "./src/dev/index.tsx"
+        }
+    }
+});
+```
+
+```json
+// local-module/package.json
+{
+    "scripts": {
+        "dev-isolated": "rsbuild dev --config ./rsbuild.dev.ts"
+    }
 }
 ```
 

@@ -808,13 +808,13 @@ const runtime = initializeFirefly({
 ### Multiple Loggers
 
 ```ts
-import { BrowserConsoleLogger } from "@workleap/logging";
+import { BrowserConsoleLogger, LogLevel } from "@workleap/logging";
 import { LogRocketLogger } from "@workleap/telemetry/react"; // or from "@workleap/logrocket/react"
 
 const runtime = initializeFirefly({
     loggers: [
         new BrowserConsoleLogger(),
-        new LogRocketLogger()
+        new LogRocketLogger({ logLevel: LogLevel.information })
     ]
 });
 ```
