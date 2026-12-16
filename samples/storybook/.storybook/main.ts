@@ -13,8 +13,8 @@ const storybookConfig: StorybookConfig = {
             options: {
                 // The "RuntimeError: factory is undefined" error was caused by Rsbuild's lazy compilation conflicting with top-level await in story files.
                 // When lazy compilation is enabled, Rsbuild defers module compilation until requested. With top-level await, module dependencies (like react-dom) may not have their factory functions ready when needed, causing the error.
-                // Event if "lazyCompilation" is already turned off in "@workleap/rsbuild-configs" Storybook config for rsbuild, it's possible that
-                // Storybook or "storybook-react-rsbuild" turn it on.
+                // "lazyCompilation" is also turned off in the Storybook config of "@tooling/rsbuild-config", but Storybook or "storybook-react-rsbuild"
+                // can turn it back on, so it must be turned off here as well.
                 lazyCompilation: false
             }
         }
@@ -26,8 +26,8 @@ const storybookConfig: StorybookConfig = {
     //         dev: {
     //             // The "RuntimeError: factory is undefined" error was caused by Rsbuild's lazy compilation conflicting with top-level await in story files.
     //             // When lazy compilation is enabled, Rsbuild defers module compilation until requested. With top-level await, module dependencies (like react-dom) may not have their factory functions ready when needed, causing the error.
-    //             // Event if "lazyCompilation" is already turned off in "@workleap/rsbuild-configs" Storybook config for rsbuild, it's possible that
-    //             // Storybook turn it on.
+    //             // "lazyCompilation" is also turned off in the Storybook config of "@tooling/rsbuild-config", but Storybook can turn it
+    //             // back on, so it must be turned off here as well.
     //             lazyCompilation: false
     //         }
     //     });

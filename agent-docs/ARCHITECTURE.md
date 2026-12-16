@@ -17,7 +17,7 @@ Squide is an **application framework**, not a bundler or micro-frontend tool. Mo
 wl-squide/
 ├── packages/          # Publishable @squide/* packages
 ├── samples/           # Demo applications (3 variants)
-├── templates/         # Starter project templates
+├── tooling/           # Private config packages (TypeScript, Rslib, Rsbuild, Browserslist)
 ├── docs/              # User-facing documentation (Retype)
 ├── .github/           # CI/CD workflows and prompts
 ├── agent-docs/        # AI agent detailed documentation

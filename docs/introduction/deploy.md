@@ -43,6 +43,25 @@ const runtime = initializeFirefly({
 });
 ```
 
+Then, define the `isNetlify` environment variable in both Rsbuild configuration files of the host application:
+
+```ts !#9-13
+import { defineConfig } from "@rsbuild/core";
+import { pluginReact } from "@rsbuild/plugin-react";
+
+export default defineConfig({
+    plugins: [pluginReact()],
+    html: {
+        template: "./public/index.html"
+    },
+    source: {
+        define: {
+            "process.env.isNetlify": JSON.stringify(process.env.NETLIFY === "true")
+        }
+    }
+});
+```
+
 ## Register a LogRocket logger
 
 If your application uses [LogRocket](https://logrocket.com/), register a [LogRocketLogger](https://workleap.github.io/wl-telemetry/reference/logrocketlogger/) instance to capture log entries in LogRocket session replays:

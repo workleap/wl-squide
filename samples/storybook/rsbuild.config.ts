@@ -1,3 +1,3 @@
-import { defineStorybookConfig } from "@workleap/rsbuild-configs";
+import { defineStorybookConfig } from "@tooling/rsbuild-config";
 
 export default defineStorybookConfig();

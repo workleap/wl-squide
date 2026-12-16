@@ -17,7 +17,6 @@ on:
       - "!agent-docs/**"
       - "!CLAUDE.md"
       - "!samples/**"
-      - "!templates/**"
       - "!patches/**"
       - "!.changeset/**"
       - "!user-prompts/**"

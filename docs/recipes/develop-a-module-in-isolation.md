@@ -158,7 +158,7 @@ A local module is usually not bundled on its own. The Rsbuild configuration of t
 To begin, open a terminal at the root of the local module and install the following packages:
 
 ```bash
-pnpm add -D @workleap/rsbuild-configs @workleap/browserslist-config @rsbuild/core @rspack/core browserslist
+pnpm add -D @rsbuild/core @rsbuild/plugin-react
 ```
 
 Then, add a development dependency to the `@sample/shell` package:
@@ -185,7 +185,6 @@ local-module
 ├────────── register.tsx
 ├────── register.tsx
 ├────── Page.tsx
-├── .browserslistrc
 ├── rsbuild.dev.ts
 ├── package.json
 ```
@@ -273,27 +272,27 @@ First, open the `public/index.html` file created at the beginning of this guide 
 </html>
 ```
 
-Then, open the `.browserslistrc` file and copy/paste the following content:
+Then, open the `rsbuild.dev.ts` file and use the [defineConfig](https://rsbuild.rs/config/) function to configure Rsbuild with the `dev/index.tsx` file as the entry point:
 
-```!#1 local-module/.browserslistrc
-extends @workleap/browserslist-config
-```
+```ts !#9-13 local-module/rsbuild.dev.ts
+import { defineConfig } from "@rsbuild/core";
+import { pluginReact } from "@rsbuild/plugin-react";
 
-Finally, open the `rsbuild.dev.ts` file and use the [defineDevConfig](https://workleap.github.io/wl-web-configs/rsbuild/configure-dev/#rsbuilddevts) function to configure Rsbuild with the `dev/index.tsx` file as the entry point:
-
-```ts !#5-7 local-module/rsbuild.dev.ts
-import { defineDevConfig } from "@workleap/rsbuild-configs";
-import path from "node:path";
-
-export default defineDevConfig({
-    entry: {
-        index: path.resolve("./src/dev/index.tsx")
+export default defineConfig({
+    plugins: [pluginReact()],
+    html: {
+        template: "./public/index.html"
+    },
+    source: {
+        entry: {
+            index: "./src/dev/index.tsx"
+        }
     }
 });
 ```
 
 !!!tip
-If you encounter issues configuring Rsbuild, refer to the [@workleap/rsbuild-configs](https://workleap.github.io/wl-web-configs/rsbuild/) documentation.
+If you encounter issues configuring Rsbuild, refer to the [Rsbuild](https://rsbuild.rs/config/) configuration documentation.
 !!!
 
 ### Add a new CLI script

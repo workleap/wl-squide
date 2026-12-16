@@ -1,0 +1,24 @@
+{
+    "name": "@tooling/rslib-config",
+    "version": "0.0.0",
+    "private": true,
+    "description": "Rslib configuration of the packages.",
+    "license": "Apache-2.0",
+    "author": "Workleap",
+    "type": "module",
+    "sideEffects": false,
+    "exports": "./src/index.ts",
+    "scripts": {
+        "typecheck": "tsc"
+    },
+    "dependencies": {
+        "@rsbuild/plugin-react": "2.1.1"
+    },
+    "devDependencies": {
+        "@rsbuild/core": "2.3.9",
+        "@rslib/core": "1.1.1",
+        "@tooling/typescript-config": "workspace:*",
+        "@types/node": "26.6.11",
+        "typescript": "7.0.2"
+    }
+}

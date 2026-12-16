@@ -17,6 +17,7 @@
             "outputs": ["dist/**"]
         },
         "build-isolated": {
+            "dependsOn": ["transit"],
             "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/.env.local"],
             "env": ["USE_MSW", "ISOLATED", "NETLIFY", "LOGROCKET_APP_ID", "HONEYCOMB_API_KEY", "LAUNCH_DARKLY_CLIENT_ID"],
             "outputs": ["dist/**"]
@@ -52,7 +53,7 @@
             "outputs": ["node_modules/.cache/tsbuildinfo.json"]
         },
         "//#syncpack": {
-            "inputs": [".syncpackrc.js", "package.json", "packages/**/package.json", "samples/**/package.json"],
+            "inputs": [".syncpackrc.js", "package.json", "packages/**/package.json", "samples/**/package.json", "tooling/**/package.json"],
             "outputs": []
         },
         "test": {

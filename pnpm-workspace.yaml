@@ -1,6 +1,7 @@
 packages:
   - packages/*
   - samples/**
+  - tooling/*
 
 # pnpm's own release-age gate, in minutes (7 days). pnpm's default is 1440 (24 hours); the longer delay
 # leaves more time for a compromised release to be detected and removed before it can be installed.
@@ -27,19 +28,9 @@ allowBuilds:
 
 # Packages approved to have the agent skills they ship linked by pnpm install.
 permissions:
-  "@workleap/browserslist-config":
-    skills: true
   "@workleap/logging":
     skills: true
-  "@workleap/rsbuild-configs":
-    skills: true
-  "@workleap/rslib-configs":
-    skills: true
-  "@workleap/stylelint-configs":
-    skills: true
   "@workleap/telemetry":
-    skills: true
-  "@workleap/typescript-configs":
     skills: true
   agent-browser:
     skills: true

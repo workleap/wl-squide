@@ -15,7 +15,7 @@ The repo linted with ESLint through `@workleap/eslint-configs`, with one `eslint
 
 ## Decision
 
-Option 2. `oxlint.config.ts` and `oxfmt.config.ts` sit at the repo root and cover packages and samples. Packages and samples have no lint or format config, and no `eslint` script. Both tools run as root Turborepo tasks (`//#oxlint`, `//#oxfmt:check`) that `lint` depends on. CI runs them on the whole repo instead of filtering by changed packages, because a full run takes seconds. `templates/` are standalone starters, so each one has its own copy of both configs.
+Option 2. `oxlint.config.ts` and `oxfmt.config.ts` sit at the repo root and cover packages and samples. Packages and samples have no lint or format config, and no `eslint` script. Both tools run as root Turborepo tasks (`//#oxlint`, `//#oxfmt:check`) that `lint` depends on. CI runs them on the whole repo instead of filtering by changed packages, because a full run takes seconds.
 
 Evidence: root `oxlint.config.ts`, `oxfmt.config.ts`, the `lint` task in `turbo.json`, and the "Oxlint" and "Oxfmt" steps in `.github/workflows/ci.yml`.
 

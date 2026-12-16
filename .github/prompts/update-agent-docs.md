@@ -15,7 +15,7 @@ Run `git diff HEAD~1 --name-only` excluding paths that are not relevant:
 git diff HEAD~1 --name-only -- \
   ':!agent-docs' ':!CLAUDE.md' \
   ':!node_modules' ':!.turbo' ':!pnpm-lock.yaml' \
-  ':!samples' ':!templates' ':!patches' \
+  ':!samples' ':!patches' \
   ':!.changeset' ':!user-prompts' ':!agent-skills'
 ```
 

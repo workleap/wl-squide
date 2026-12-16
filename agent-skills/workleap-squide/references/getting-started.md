@@ -67,20 +67,12 @@ These are the principles Squide's API was designed around. Diverging occasionall
 
 ## Create an Application from Scratch
 
-### Scaffold from a template
-
-The fastest path — a working host + local module setup:
-
-```bash
-pnpx degit https://github.com/workleap/wl-squide/templates/getting-started
-```
-
-### Or build the host manually
+### Build the host
 
 Install the packages:
 
 ```bash
-pnpm add -D @workleap/rsbuild-configs @workleap/browserslist-config @rsbuild/core @rspack/core browserslist typescript @types/react @types/react-dom
+pnpm add -D @rsbuild/core @rsbuild/plugin-react typescript @types/react @types/react-dom
 pnpm add @squide/firefly @tanstack/react-query react react-dom react-router msw launchdarkly-js-client-sdk
 ```
 
@@ -97,7 +89,6 @@ host
 ├──── NotFoundPage.tsx
 ├──── index.tsx         # initializeFirefly + FireflyProvider
 ├──── register.tsx      # Hoisted root layout, homepage, not-found route
-├── .browserslistrc
 ├── rsbuild.dev.ts
 ├── rsbuild.build.ts
 ├── package.json
@@ -121,23 +112,30 @@ Configure Rsbuild:
 </html>
 ```
 
-```
-# host/.browserslistrc
-extends @workleap/browserslist-config
-```
-
 ```ts
 // host/rsbuild.dev.ts
-import { defineDevConfig } from "@workleap/rsbuild-configs";
+import { defineConfig } from "@rsbuild/core";
+import { pluginReact } from "@rsbuild/plugin-react";
 
-export default defineDevConfig();
+export default defineConfig({
+    plugins: [pluginReact()],
+    html: {
+        template: "./public/index.html"
+    }
+});
 ```
 
 ```ts
 // host/rsbuild.build.ts
-import { defineBuildConfig } from "@workleap/rsbuild-configs";
+import { defineConfig } from "@rsbuild/core";
+import { pluginReact } from "@rsbuild/plugin-react";
 
-export default defineBuildConfig();
+export default defineConfig({
+    plugins: [pluginReact()],
+    html: {
+        template: "./public/index.html"
+    }
+});
 ```
 
 Add the CLI scripts:
