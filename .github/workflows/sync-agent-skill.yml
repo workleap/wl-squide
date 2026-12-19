@@ -71,7 +71,7 @@ jobs:
 
       - name: Sync agent skill with docs
         id: claude
-        uses: anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f # v1.0.296
+        uses: anthropics/claude-code-action@a052a3efa871868d76f33efdaf97d0a367b6798d # v1.0.297
         with:
           prompt: |
             Read and follow the instructions in .github/prompts/sync-agent-skill.md

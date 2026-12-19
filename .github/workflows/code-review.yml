@@ -28,7 +28,7 @@ jobs:
           fetch-depth: 0
 
       - name: Run code review
-        uses: anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f # v1.0.296
+        uses: anthropics/claude-code-action@a052a3efa871868d76f33efdaf97d0a367b6798d # v1.0.297
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           # The job's own token: the agent keeps this workflow's read-only contents permission instead of
