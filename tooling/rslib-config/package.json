@@ -15,10 +15,10 @@
         "@rsbuild/plugin-react": "2.1.1"
     },
     "devDependencies": {
-        "@rsbuild/core": "2.3.9",
-        "@rslib/core": "1.1.1",
+        "@rsbuild/core": "2.3.10",
+        "@rslib/core": "1.1.2",
         "@tooling/typescript-config": "workspace:*",
-        "@types/node": "26.6.11",
+        "@types/node": "26.6.12",
         "typescript": "7.0.2"
     }
 }
