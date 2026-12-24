@@ -17,11 +17,11 @@
     },
     "devDependencies": {
         "@tooling/typescript-config": "workspace:*",
-        "@types/node": "26.6.11",
+        "@types/node": "26.6.12",
         "typescript": "7.0.2"
     },
     "peerDependencies": {
-        "i18next": "^27.2.11",
+        "i18next": "^27.2.13",
         "i18next-browser-languagedetector": "^8.3.1",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
