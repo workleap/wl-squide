@@ -16,27 +16,27 @@
     "dependencies": {
         "@opentelemetry/api": "1.9.1",
         "@squide/firefly": "workspace:*",
-        "@tanstack/react-query": "5.108.7",
+        "@tanstack/react-query": "5.108.9",
         "launchdarkly-js-client-sdk": "3.9.7",
         "react": "19.3.1",
         "react-dom": "19.3.1",
-        "react-router": "8.5.3"
+        "react-router": "8.5.5"
     },
     "devDependencies": {
-        "@rsbuild/core": "2.3.9",
-        "@rslib/core": "1.1.1",
+        "@rsbuild/core": "2.3.10",
+        "@rslib/core": "1.1.3",
         "@rspack/core": "2.3.7",
         "@squide/firefly-storybook": "workspace:*",
         "@tooling/browserslist-config": "workspace:*",
         "@tooling/rsbuild-config": "workspace:*",
         "@tooling/typescript-config": "workspace:*",
-        "@types/react": "19.3.3",
+        "@types/react": "19.3.4",
         "@types/react-dom": "19.3.0",
         "http-server": "14.1.1",
-        "msw": "3.0.10",
-        "storybook": "11.0.3",
-        "storybook-react-rsbuild": "4.0.1",
-        "typescript": "7.0.2"
+        "msw": "3.0.13",
+        "storybook": "11.0.8",
+        "storybook-react-rsbuild": "4.0.2",
+        "typescript": "7.1.2"
     },
     "msw": {
         "workerDirectory": [
