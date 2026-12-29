@@ -39,15 +39,15 @@
         "memoize": "^11.0.0"
     },
     "devDependencies": {
-        "@rsbuild/core": "2.3.9",
-        "@rslib/core": "1.1.1",
+        "@rsbuild/core": "2.3.10",
+        "@rslib/core": "1.1.3",
         "@tooling/rslib-config": "workspace:*",
         "@tooling/typescript-config": "workspace:*",
-        "@types/node": "26.6.11",
-        "@types/react": "19.3.3",
-        "@vitejs/plugin-react": "6.3.1",
+        "@types/node": "26.6.12",
+        "@types/react": "19.3.4",
+        "@vitejs/plugin-react": "6.4.0",
         "happy-dom": "21.0.4",
-        "typescript": "7.0.2",
+        "typescript": "7.1.2",
         "vitest": "5.1.2"
     },
     "peerDependencies": {
